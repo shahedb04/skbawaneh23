@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Shahed Bawaneh</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">Shahed Bawaneh Portfolio</h1>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="contact.html" class="active">Contact Me</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="contact-section">
+            <div class="contact-header">
+                <h2>Contact Me</h2>
+                <p>Feel free to reach out using the form below.</p>
+            </div>
+
+            <div class="form-container">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="fullName">Full Name <span class="required">*</span></label>
+                        <input type="text" id="fullName" name="fullName" placeholder="Enter your full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email address">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="country">Country <span class="required">*</span></label>
+                        <select id="country" name="country">
+                            <option value="">Select your country</option>
+                            <option value="Jordan">Jordan</option>
+                            <option value="United States">United States</option>
+                            <option value="United Kingdom">United Kingdom</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="comments">Comments <span class="required">*</span></label>
+                        <textarea id="comments" name="comments" rows="5" placeholder="Enter your message"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn primary-btn submit-btn">Submit Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function (event) {
+            event.preventDefault(); // Prevent actual form submission
+
+            // Get form values
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const country = document.getElementById('country').value;
+            const comments = document.getElementById('comments').value.trim();
+
+            // Validate that all fields are filled
+            if (!fullName || !email || !country || !comments) {
+                alert('Please fill out all required fields before submitting.');
+                return;
+            }
+
+            // If valid, show success message
+            alert('Success! Your message has been sent successfully. Thank you, ' + fullName + '!');
+
+            // Optional: reset the form
+            this.reset();
+        });
+    </script>
+</body>
+
+</html>
